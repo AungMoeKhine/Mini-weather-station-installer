@@ -517,6 +517,15 @@
       transition: filter 0.2s;
     }
 
+    .fish-half {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      will-change: transform;
+    }
+
     .fish-sprite:hover {
       filter: drop-shadow(0 0 8px #00d2ff);
     }
@@ -2493,10 +2502,151 @@
             <circle cx="14.2" cy="17.3" r="0.7" fill="#ffffff"/>
           </svg>
         `
+      },
+      // 10. Queen Angelfish
+      {
+        type: 'queen_angelfish',
+        width: 64,
+        height: 55,
+        speedMin: 0.0032,
+        speedMax: 0.0062,
+        tailPivot: 0.58,
+        svg: `
+          <svg viewBox="0 0 140 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="qaBody" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="28%" stop-color="#facc15"/>
+                <stop offset="62%" stop-color="#f59e0b"/>
+                <stop offset="88%" stop-color="#ea580c"/>
+                <stop offset="100%" stop-color="#65a30d"/>
+              </linearGradient>
+              <linearGradient id="qaFace" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3730a3"/>
+                <stop offset="48%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#1e1b4b"/>
+              </linearGradient>
+              <linearGradient id="qaCheek" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#06b6d4"/>
+                <stop offset="52%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+              <linearGradient id="qaDorsal" x1="0.2" y1="1" x2="0.8" y2="0">
+                <stop offset="0%" stop-color="#0f172a"/>
+                <stop offset="38%" stop-color="#c2410c"/>
+                <stop offset="76%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#ef4444"/>
+              </linearGradient>
+              <linearGradient id="qaAnal" x1="0.2" y1="0" x2="0.8" y2="1">
+                <stop offset="0%" stop-color="#0f172a"/>
+                <stop offset="42%" stop-color="#c2410c"/>
+                <stop offset="80%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#ef4444"/>
+              </linearGradient>
+              <linearGradient id="qaTailMem" x1="0" y1="0.5" x2="1" y2="0.5">
+                <stop offset="0%" stop-color="rgba(255, 255, 255, 0.90)"/>
+                <stop offset="55%" stop-color="rgba(241, 245, 249, 0.80)"/>
+                <stop offset="100%" stop-color="rgba(226, 232, 240, 0.65)"/>
+              </linearGradient>
+              <linearGradient id="qaVentral" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#06b6d4"/>
+                <stop offset="55%" stop-color="#0ea5e9"/>
+                <stop offset="100%" stop-color="#dc2626"/>
+              </linearGradient>
+              <clipPath id="qaBodyClip">
+                <path d="M 5 59 C 11 43 24 27 42 22 C 62 17 82 26 94 47 L 101 55 L 101 64 L 94 72 C 81 89 60 95 39 90 C 21 86 9 73 5 59 Z"/>
+              </clipPath>
+            </defs>
+            <g class="fish-tail">
+              <path d="M 98 54 C 110 47 123 39 135 37 C 138 50 138 66 135 80 C 123 78 110 71 98 65 Z"
+                    fill="url(#qaTailMem)" stroke="rgba(226, 232, 240, 0.85)" stroke-width="1.0"/>
+              <path d="M 99 55 Q 116 45 134 39" stroke="#0f172a" stroke-width="1.75" fill="none" opacity="0.92"/>
+              <path d="M 99 56.5 Q 117 50 135 46" stroke="#334155" stroke-width="1.55" fill="none" opacity="0.88"/>
+              <path d="M 100 58 Q 117 55 136 53" stroke="#0f172a" stroke-width="1.50" fill="none" opacity="0.86"/>
+              <path d="M 100 59.5 L 136 59.5" stroke="#334155" stroke-width="1.55" fill="none" opacity="0.88"/>
+              <path d="M 100 61 Q 117 64 136 66" stroke="#0f172a" stroke-width="1.50" fill="none" opacity="0.86"/>
+              <path d="M 99 62.5 Q 117 69 135 73" stroke="#334155" stroke-width="1.55" fill="none" opacity="0.88"/>
+              <path d="M 99 64 Q 116 74 134 79" stroke="#0f172a" stroke-width="1.75" fill="none" opacity="0.92"/>
+              <path d="M 101 56 Q 117 48 133 42" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" fill="none"/>
+              <path d="M 101 63 Q 117 71 133 76" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" fill="none"/>
+            </g>
+            <path d="M 38 24 C 55 11 92 1 136 3 C 113 13 98 29 92 52 L 74 36 Z"
+                  fill="url(#qaDorsal)" stroke="#dc2626" stroke-width="0.9"/>
+            <path d="M 40 23 C 58 11 93 2 135 4" stroke="#ff3b0a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <path d="M 46 21 C 62 12 90 6 119 7" stroke="#09090b" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+            <path d="M 55 24 C 70 16 91 12 112 13" stroke="#09090b" stroke-width="2.0" stroke-linecap="round" fill="none"/>
+            <path d="M 64 28 C 76 21 92 18 106 18" stroke="#09090b" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+            <path d="M 72 33 C 82 28 92 25 101 25" stroke="#09090b" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+            <path d="M 79 39 C 86 35 92 33 98 33" stroke="#09090b" stroke-width="2.0" stroke-linecap="round" fill="none"/>
+            <path d="M 85 45 C 89 42 93 41 96 41" stroke="#09090b" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+            <path d="M 50 89 L 87 72 C 92 92 105 107 125 114 C 93 115 66 105 50 89 Z"
+                  fill="url(#qaAnal)" stroke="#dc2626" stroke-width="0.9"/>
+            <path d="M 52 90 C 68 104 93 114 124 113" stroke="#ff3b0a" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+            <path d="M 58 90 C 72 100 91 107 113 108" stroke="#09090b" stroke-width="2.0" stroke-linecap="round" fill="none"/>
+            <path d="M 66 87 C 78 96 93 101 107 102" stroke="#09090b" stroke-width="2.0" stroke-linecap="round" fill="none"/>
+            <path d="M 74 83 C 83 90 93 94 102 95" stroke="#09090b" stroke-width="2.0" stroke-linecap="round" fill="none"/>
+            <path d="M 81 79 C 87 84 94 87 98 88" stroke="#09090b" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+            <path d="M 36 86 L 56 108 L 48 92 L 68 117 L 52 90 L 72 112 L 48 84 Z"
+                  fill="url(#qaVentral)" stroke="#0e7490" stroke-width="0.5"/>
+            <path d="M 38 87 L 66 115" stroke="#ef4444" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M 37 86 L 55 107" stroke="#22d3ee" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M 5 59 C 11 43 24 27 42 22 C 62 17 82 26 94 47 L 101 55 L 101 64 L 94 72 C 81 89 60 95 39 90 C 21 86 9 73 5 59 Z"
+                  fill="url(#qaBody)" stroke="#1e293b" stroke-width="0.5"/>
+            <g fill="#0ea5e9">
+              <circle cx="81" cy="31" r="1.7"/><circle cx="86" cy="35" r="1.8"/><circle cx="91" cy="40" r="1.7"/><circle cx="95" cy="45" r="1.5"/>
+              <circle cx="80" cy="84" r="1.7"/><circle cx="85" cy="80" r="1.8"/><circle cx="90" cy="75" r="1.7"/><circle cx="94" cy="70" r="1.5"/>
+            </g>
+            <g clip-path="url(#qaBodyClip)">
+              <g fill="#fef9c3" opacity="0.88">
+                <ellipse cx="42" cy="30" rx="1.2" ry="2.6"/><ellipse cx="48" cy="28" rx="1.2" ry="2.6"/><ellipse cx="54" cy="27" rx="1.2" ry="2.6"/>
+                <ellipse cx="60" cy="29" rx="1.2" ry="2.5"/><ellipse cx="66" cy="31" rx="1.2" ry="2.5"/><ellipse cx="72" cy="34" rx="1.1" ry="2.4"/>
+                <ellipse cx="40" cy="39" rx="1.3" ry="2.8"/><ellipse cx="46" cy="37" rx="1.3" ry="2.8"/><ellipse cx="52" cy="36" rx="1.3" ry="2.8"/>
+                <ellipse cx="58" cy="37" rx="1.3" ry="2.7"/><ellipse cx="64" cy="39" rx="1.2" ry="2.6"/><ellipse cx="70" cy="42" rx="1.2" ry="2.5"/>
+                <ellipse cx="76" cy="44" rx="1.1" ry="2.3"/><ellipse cx="44" cy="47" rx="1.3" ry="2.8"/><ellipse cx="50" cy="46" rx="1.3" ry="2.8"/>
+                <ellipse cx="56" cy="46" rx="1.3" ry="2.8"/><ellipse cx="62" cy="47" rx="1.2" ry="2.7"/><ellipse cx="68" cy="49" rx="1.2" ry="2.6"/>
+              </g>
+              <g fill="#38bdf8" opacity="0.92">
+                <ellipse cx="46" cy="56" rx="1.2" ry="2.6"/><ellipse cx="52" cy="55" rx="1.2" ry="2.6"/><ellipse cx="58" cy="56" rx="1.2" ry="2.6"/>
+                <ellipse cx="64" cy="57" rx="1.2" ry="2.5"/><ellipse cx="70" cy="58" rx="1.2" ry="2.4"/><ellipse cx="76" cy="58" rx="1.1" ry="2.3"/>
+                <ellipse cx="82" cy="59" rx="1.0" ry="2.0"/><ellipse cx="48" cy="65" rx="1.2" ry="2.6"/><ellipse cx="54" cy="65" rx="1.2" ry="2.6"/>
+                <ellipse cx="60" cy="66" rx="1.2" ry="2.5"/><ellipse cx="66" cy="67" rx="1.2" ry="2.5"/><ellipse cx="72" cy="67" rx="1.1" ry="2.4"/>
+                <ellipse cx="78" cy="67" rx="1.0" ry="2.1"/><ellipse cx="52" cy="74" rx="1.1" ry="2.4"/><ellipse cx="58" cy="75" rx="1.1" ry="2.4"/>
+                <ellipse cx="64" cy="76" rx="1.1" ry="2.3"/><ellipse cx="70" cy="76" rx="1.1" ry="2.2"/><ellipse cx="76" cy="75" rx="1.0" ry="2.0"/>
+                <ellipse cx="60" cy="83" rx="1.1" ry="2.1"/><ellipse cx="66" cy="83" rx="1.1" ry="2.1"/><ellipse cx="72" cy="82" rx="1.0" ry="1.9"/>
+              </g>
+              <path d="M 3 59 C 8 41 21 25 32 23 C 30 37 33 52 38 66 C 32 76 23 82 14 78 C 8 73 4 66 3 59 Z" fill="url(#qaFace)"/>
+              <path d="M 14 55 C 20 51 28 51 34 56 C 36 65 32 73 24 76 C 16 77 11 69 14 55 Z"
+                    fill="url(#qaCheek)" stroke="#a3e635" stroke-width="1.2"/>
+              <path d="M 24 53 C 27 60 27 68 23 75" stroke="#a3e635" stroke-width="1.3" fill="none"/>
+              <path d="M 4 58 L 10 59 L 6 62 Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="0.5"/>
+            </g>
+            <circle cx="19" cy="46" r="5.4" fill="#ef4444" stroke="#1e1b4b" stroke-width="1.0"/>
+            <circle cx="19" cy="46" r="4.0" fill="#fb923c"/>
+            <circle cx="18.6" cy="46" r="2.9" fill="#020617"/>
+            <circle cx="17.5" cy="44.6" r="1.0" fill="#ffffff"/>
+            <path d="M 34 65 C 43 58 53 52 60 49 C 57 59 50 67 38 71 Z" fill="rgba(56, 189, 248, 0.25)"/>
+            <path d="M 35 66 L 59 51" stroke="#0f172a" stroke-width="0.9" opacity="0.72" stroke-linecap="round"/>
+            <path d="M 36 68 L 57 56" stroke="#0f172a" stroke-width="0.85" opacity="0.68" stroke-linecap="round"/>
+            <path d="M 37 69.5 L 53 62" stroke="#0f172a" stroke-width="0.8" opacity="0.65" stroke-linecap="round"/>
+          </svg>
+        `
       }
     ];
 
     // ─── FISH CLASS WITH BIOLOGICAL STATES & RESPONSES ───
+    let fishInstanceSeq = 0;
+    function namespaceSvgIds(svgText, suffix) {
+      const ids = [];
+      svgText.replace(/\bid="([^"]+)"/g, (_, id) => { ids.push(id); return ''; });
+      let out = svgText;
+      ids.forEach((id) => {
+        const nextId = `${id}_${suffix}`;
+        out = out.replace(new RegExp(`id="${id}"`, 'g'), `id="${nextId}"`)
+                 .replace(new RegExp(`url\\(#${id}\\)`, 'g'), `url(#${nextId})`);
+      });
+      return out;
+    }
+
     class Fish {
       constructor(modelIndex, startX, startY) {
         this.modelIndex = modelIndex;
@@ -2506,11 +2656,18 @@
         this.targetX = startX;
         this.targetY = startY;
         this.facingRight = Math.random() < 0.5;
+        this.yaw = this.facingRight ? 0 : Math.PI;
+        this.beat = Math.random() * Math.PI * 2;
+        this.glidePhase = Math.random() * Math.PI * 2;
+        this.glideRate = (this.model.type === 'tetra' || this.model.type === 'tiger_barb') ? 0.08 : 0.045;
         this.speed = this.model.speedMin;
+        this.vx = 0;
+        this.vy = 0;
         this.tilt = 0;
         this.pauseFrames = 0;
         this.fleeUntil = 0;
         this.postFeedCooldown = 0;
+        this.feedReactionDelay = 0;
         this.stuckFrames = 0;
         this.lastBubbleTime = Date.now() + Math.random() * 3000;
         this.individualScale = 0.88 + Math.random() * 0.24;
@@ -2518,11 +2675,29 @@
         this.satiation = Math.floor(Math.random() * 2);
         this.lastPoopTime = Date.now() + Math.random() * 10000;
 
+        const uid = ++fishInstanceSeq;
+        const pivot = this.model.tailPivot || 0.56;
+        const pivotPct = (pivot * 100).toFixed(1);
+        const frontRightPct = ((1 - pivot) * 100).toFixed(1);
+
         this.el = document.createElement('div');
         this.el.className = 'fish-sprite';
         this.el.style.width = this.model.width + 'px';
         this.el.style.height = this.model.height + 'px';
-        this.el.innerHTML = this.model.svg;
+
+        this.frontEl = document.createElement('div');
+        this.frontEl.className = 'fish-half';
+        this.frontEl.style.clipPath = `inset(0 ${frontRightPct}% 0 0)`;
+        this.frontEl.innerHTML = namespaceSvgIds(this.model.svg, `f${uid}`);
+
+        this.rearEl = document.createElement('div');
+        this.rearEl.className = 'fish-half';
+        this.rearEl.style.clipPath = `inset(0 0 0 ${pivotPct}%)`;
+        this.rearEl.style.transformOrigin = `${pivotPct}% 50%`;
+        this.rearEl.innerHTML = namespaceSvgIds(this.model.svg, `r${uid}`);
+
+        this.el.appendChild(this.frontEl);
+        this.el.appendChild(this.rearEl);
         tank.appendChild(this.el);
 
         this.el.addEventListener('pointerdown', (e) => {
@@ -2534,6 +2709,10 @@
         });
 
         this.pickNewTarget();
+      }
+
+      getCruisePxPerFrame(normSpeed) {
+        return normSpeed * 115;
       }
 
       pickNewTarget() {
@@ -2641,10 +2820,15 @@
         }
 
         const midX = rect.width / 2;
-        if (this.x < midX) {
-          this.targetX = midX + 20 + Math.random() * (midX - this.model.width - 35);
+        if (Math.random() < 0.65) {
+          if (this.x < midX) {
+            this.targetX = midX + 20 + Math.random() * Math.max(20, midX - this.model.width - 35);
+          } else {
+            this.targetX = 15 + Math.random() * Math.max(20, midX - 35);
+          }
         } else {
-          this.targetX = 15 + Math.random() * (midX - 35);
+          const wanderDx = (Math.random() < 0.5 ? -1 : 1) * (70 + Math.random() * 140);
+          this.targetX = Math.max(15, Math.min(rect.width - this.model.width - 15, this.x + wanderDx));
         }
 
         if (this.model.isBottomDweller) {
@@ -2657,8 +2841,7 @@
         }
 
         let speedMultiplier = 1.0;
-        if (currentTemp < 22) speedMultiplier *= 0.5;
-        if (currentClarity < 50) speedMultiplier *= 0.7;
+        if (currentClarity < 50) speedMultiplier *= 0.78;
 
         this.speed = (this.model.speedMin + Math.random() * (this.model.speedMax - this.model.speedMin)) * speedMultiplier;
       }
@@ -2667,7 +2850,7 @@
         const rect = tank.getBoundingClientRect();
         const waterHeight = rect.height * 0.94;
 
-        this.postFeedCooldown = 180;
+        this.postFeedCooldown = 140;
         this.pauseFrames = 0;
         this.targetOffsetAngle = undefined;
 
@@ -2718,17 +2901,24 @@
         }
 
         this.facingRight = this.targetX > this.x;
-        this.speed = this.model.speedMax * 4.5; // High-speed panic sprint
+        this.speed = this.model.speedMax * (this.model.type === 'shrimp' ? 1.8 : 2.5);
       }
 
       seekNearestFood() {
-        if (!foodList.length) return false;
+        if (!foodList.length || this.feedReactionDelay > 0) return false;
+
+        const rect = tank.getBoundingClientRect();
+        const waterHeight = rect.height * 0.94;
+        const minY = (this.model.type === 'shrimp') ? 12 : 16;
+        const maxY = (this.model.type === 'shrimp') ? 75 : (waterHeight - this.model.height - 8);
+        const centerX = this.x + this.model.width / 2;
+        const centerY = this.y + this.model.height * 0.42;
 
         let nearest = null;
         let minDist = 9999;
         for (let f of foodList) {
           if (this.model.type === 'shrimp' && f.y > 55) continue;
-          let dist = Math.hypot(f.x - this.x, f.y - this.y);
+          let dist = Math.hypot(f.x - centerX, f.y - centerY);
           if (dist < minDist) {
             minDist = dist;
             nearest = f;
@@ -2739,12 +2929,16 @@
           if (this.targetOffsetAngle === undefined) {
             this.targetOffsetAngle = Math.random() * Math.PI * 2;
           }
-          const spreadRadius = 4 + (this.model.width * 0.15);
-          this.targetX = nearest.x - (this.model.width / 2) + Math.cos(this.targetOffsetAngle) * spreadRadius;
-          this.targetY = nearest.y + Math.sin(this.targetOffsetAngle) * (spreadRadius * 0.4);
+          const spreadRadius = 2 + (this.model.width * 0.06);
+          this.targetX = Math.max(10, Math.min(rect.width - this.model.width - 10, nearest.x - (this.model.width / 2) + Math.cos(this.targetOffsetAngle) * spreadRadius));
+          this.targetY = Math.max(minY, Math.min(maxY, nearest.y - (this.model.height * 0.38) + Math.sin(this.targetOffsetAngle) * (spreadRadius * 0.35)));
 
-          const sizeBoost = this.model.width > 80 ? 4.5 : 3.6;
-          this.speed = this.model.speedMax * sizeBoost;
+          const feedBoost = (this.model.type === 'shrimp')
+            ? 1.25
+            : (this.model.type === 'tetra' || this.model.type === 'tiger_barb')
+              ? 1.45
+              : (this.model.isBottomDweller ? 1.45 : 1.55);
+          this.speed = this.model.speedMax * feedBoost;
           this.pauseFrames = 0;
           return true;
         }
@@ -2752,15 +2946,16 @@
         return false;
       }
 
-      update() {
+      update(dtScale = 1) {
         const rect = tank.getBoundingClientRect();
-        if (this.postFeedCooldown > 0) this.postFeedCooldown--;
+        if (this.postFeedCooldown > 0) this.postFeedCooldown = Math.max(0, this.postFeedCooldown - dtScale);
+        if (this.feedReactionDelay > 0) this.feedReactionDelay = Math.max(0, this.feedReactionDelay - dtScale);
 
-        const hasFood = this.seekNearestFood();
         const now = Date.now();
+        const isFleeing = (this.fleeUntil && now < this.fleeUntil);
+        const hasFood = !isFleeing && this.seekNearestFood();
 
         // Glass Tap Follow Hand (Fish swim towards hand ONLY if calm and not fleeing)
-        const isFleeing = (this.fleeUntil && now < this.fleeUntil);
         let followingHand = false;
         if (!hasFood && !isFleeing && currentTool === 'tap' && glassHand.active && (now - glassHand.lastMove < 4000)) {
           if (this.targetOffsetAngle === undefined) {
@@ -2770,9 +2965,8 @@
           const spread = 12 + (this.model.width * 0.22) + (Math.sin((now + this.x * 2) / 380) * 8);
           this.targetX = Math.max(10, Math.min(rect.width - this.model.width - 10, glassHand.x - (this.model.width / 2) + Math.cos(this.targetOffsetAngle) * spread));
           this.targetY = Math.max(10, Math.min(waterHeight - this.model.height - 10, glassHand.y - (this.model.height / 2) + Math.sin(this.targetOffsetAngle) * (spread * 0.6)));
-          this.speed = this.model.speedMax * 1.8;
+          this.speed = this.model.speedMax * 1.25;
           this.pauseFrames = 0;
-          this.facingRight = this.targetX > this.x;
           followingHand = true;
         }
 
@@ -2784,8 +2978,9 @@
           this.satiation--;
         }
 
-        if (!hasFood && this.speed > this.model.speedMax) {
-          this.speed += (this.model.speedMax - this.speed) * 0.08;
+        if (!hasFood && !isFleeing && !followingHand && this.speed > this.model.speedMax) {
+          const decayAlpha = 1 - Math.pow(0.92, dtScale);
+          this.speed += (this.model.speedMax - this.speed) * decayAlpha;
         }
 
         const isHypoxic = (currentO2 < 45 && this.model.type !== 'shrimp');
@@ -2796,13 +2991,20 @@
         }
 
         if (this.pauseFrames > 0 && !hasFood) {
-          this.pauseFrames--;
+          this.pauseFrames = Math.max(0, this.pauseFrames - dtScale);
+          const damp = Math.pow(0.88, dtScale);
+          this.vx *= damp;
+          this.vy *= damp;
+          this.x += this.vx * dtScale;
+          this.y += this.vy * dtScale;
           if (currentLightIndex === 3) {
-            this.y += Math.sin((now + this.x * 3) / 850) * 0.20;
-            this.x += Math.cos((now + this.x * 2) / 1200) * 0.06;
+            this.y += Math.sin((now + this.x * 3) / 850) * 0.16 * dtScale;
+            this.x += Math.cos((now + this.x * 2) / 1200) * 0.05 * dtScale;
           } else {
-            this.y += Math.sin((now + this.x * 10) / 600) * 0.15;
+            this.y += Math.sin((now + this.x * 10) / 600) * 0.12 * dtScale;
           }
+          const restTilt = isHypoxic ? -18 : 0;
+          this.tilt += (restTilt - this.tilt) * (1 - Math.pow(0.94, dtScale));
         } else {
           const dx = this.targetX - this.x;
           const dy = this.targetY - this.y;
@@ -2810,7 +3012,7 @@
 
           const biteRange = 14 + (this.model.width * 0.25);
           if (hasFood && dist < biteRange) {
-            eatFoodNear(this.x + this.model.width / 2, this.y, biteRange + 10);
+            eatFoodNear(this.x + this.model.width / 2, this.y, this.model.height, biteRange + 10);
             this.satiation++;
             this.disperseImmediately();
             playSound('eat');
@@ -2835,12 +3037,12 @@
             }
           }
 
-          if (dist < 12) {
+          if (!hasFood && dist < 14) {
             this.stuckFrames = 0;
             this.lastCheckPos = null;
             const isNight = (currentLightIndex === 3);
-            const pauseChance = isNight ? 0.88 : ((this.model.type === 'shrimp') ? 0.75 : (this.postFeedCooldown > 0 ? 0 : 0.25));
-            if (!hasFood && Math.random() < pauseChance) {
+            const pauseChance = isNight ? 0.88 : ((this.model.type === 'shrimp') ? 0.75 : (this.postFeedCooldown > 0 ? 0 : 0.28));
+            if (Math.random() < pauseChance) {
               if (isNight) {
                 this.pauseFrames = 180 + Math.floor(Math.random() * 300);
               } else {
@@ -2855,7 +3057,7 @@
             if (!this.lastCheckPos) {
               this.lastCheckPos = { x: this.x, y: this.y, frame: 0 };
             }
-            this.lastCheckPos.frame++;
+            this.lastCheckPos.frame += dtScale;
             if (this.lastCheckPos.frame > 210) {
               const movedDist = Math.hypot(this.x - this.lastCheckPos.x, this.y - this.lastCheckPos.y);
               if (movedDist < 3.0) {
@@ -2864,44 +3066,72 @@
               this.lastCheckPos = { x: this.x, y: this.y, frame: 0 };
             }
 
+            const safeDist = Math.max(0.001, dist);
+            const nightDampener = (currentLightIndex === 3) ? (hasFood ? 0.75 : 0.50) : ((currentLightIndex === 2 && !hasFood) ? 0.75 : 1.0);
+            const coldDampener = (currentTemp < 22) ? (hasFood ? 0.75 : 0.55) : 1.0;
+
+            this.glidePhase = (this.glidePhase + this.glideRate * dtScale) % (Math.PI * 2);
+            const glideAmp = (this.model.type === 'tetra' || this.model.type === 'tiger_barb')
+              ? 0.16
+              : ((this.model.type === 'angelfish' || this.model.type === 'queen_angelfish' || this.model.type === 'arowana' || this.model.type === 'shrimp') ? 0.05 : 0.10);
+            const glideMod = (!hasFood && !isFleeing) ? (1.0 + Math.sin(this.glidePhase) * glideAmp) : 1.0;
+
+            let desiredSpeed = this.getCruisePxPerFrame(this.speed) * nightDampener * coldDampener * glideMod;
             if (isFleeing) {
-              const step = Math.min(dist, 4.5 + (this.model.speedMax * 260));
-              this.x += (dx / dist) * step;
-              this.y += (dy / dist) * step;
-              if (Math.abs(dx) > 1.5) this.facingRight = dx > 0;
-              this.tilt += (Math.max(-25, Math.min(25, (dy / dist) * 30)) - this.tilt) * 0.2;
+              const fleeFrac = Math.max(0.55, Math.min(1.0, (this.fleeUntil - now) / 2500));
+              desiredSpeed = this.getCruisePxPerFrame(this.speed) * fleeFrac;
             } else if (hasFood) {
-              const step = Math.min(dist, 4.2 + (this.model.speedMax * 220));
-              this.x += (dx / dist) * step;
-              this.y += (dy / dist) * step;
-
-              const turnThreshold = this.model.width * 0.1;
-              if (Math.abs(dx) > Math.max(1.8, turnThreshold)) {
-                this.facingRight = dx > 0;
-              }
-
-              let targetPitch = Math.atan2(dy, Math.abs(dx)) * (180 / Math.PI);
-              let clampedPitch = Math.max(-40, Math.min(40, targetPitch));
-              let flexFactor = this.model.width > 80 ? 0.06 : 0.12;
-              this.tilt += (clampedPitch - this.tilt) * flexFactor;
-            } else {
-              const nightDampener = (currentLightIndex >= 2) ? 0.55 : 1.0;
-              const coldDampener = (currentTemp < 22) ? 0.45 : 1.0;
-              this.x += (dx * this.speed * nightDampener * coldDampener);
-              this.y += (dy * this.speed * nightDampener * coldDampener);
-
-              if (dx > 0.6) this.facingRight = true;
-              else if (dx < -0.6) this.facingRight = false;
-
-              let targetTilt = Math.max(-14, Math.min(14, dy * 0.22));
-              if (isHypoxic) targetTilt = -25;
-              this.tilt += (targetTilt - this.tilt) * 0.04;
+              const approachEase = dist < 28 ? Math.max(0.55, dist / 28) : 1.0;
+              desiredSpeed *= approachEase;
+            } else if (dist < 45) {
+              desiredSpeed *= Math.max(0.45, dist / 45);
             }
+
+            let dirX = dx / safeDist;
+            let dirY = dy / safeDist;
+            if (!hasFood && !isFleeing && !followingHand && dist > 45 && this.model.type !== 'shrimp') {
+              const wanderCurve = Math.sin(this.glidePhase * 0.5) * 0.14;
+              dirY += wanderCurve * (1 - Math.abs(dirY) * 0.5);
+              const norm = Math.hypot(dirX, dirY) || 1;
+              dirX /= norm;
+              dirY /= norm;
+            }
+
+            const desiredVx = dirX * desiredSpeed;
+            const desiredVy = dirY * desiredSpeed;
+            const baseSteer = isFleeing ? 0.22 : (hasFood ? 0.10 : (followingHand ? 0.09 : 0.055));
+            const steerAlpha = 1 - Math.pow(1 - baseSteer, dtScale);
+
+            this.vx += (desiredVx - this.vx) * steerAlpha;
+            this.vy += (desiredVy - this.vy) * steerAlpha;
+
+            this.x += this.vx * dtScale;
+            this.y += this.vy * dtScale;
+
+            if (Math.abs(this.vx) > 0.12) {
+              this.facingRight = this.vx > 0;
+            } else if (Math.abs(dx) > Math.max(2.5, this.model.width * 0.12)) {
+              this.facingRight = dx > 0;
+            }
+
+            const speedMag = Math.hypot(this.vx, this.vy);
+            let targetTilt = 0;
+            if (isHypoxic && !hasFood) {
+              targetTilt = -25;
+            } else if (speedMag > 0.08) {
+              const rawPitch = Math.atan2(this.vy, Math.max(0.30, Math.abs(this.vx))) * (180 / Math.PI);
+              const maxPitch = hasFood ? 34 : (isFleeing ? 24 : 16);
+              const pitchWeight = Math.min(1.0, speedMag / 0.45);
+              targetTilt = Math.max(-maxPitch, Math.min(maxPitch, rawPitch * pitchWeight));
+            }
+            const tiltRate = hasFood ? (this.model.width > 80 ? 0.07 : 0.12) : 0.06;
+            this.tilt += (targetTilt - this.tilt) * (1 - Math.pow(1 - tiltRate, dtScale));
           }
         }
 
-        const bubbleCooldown = this.speed > 0.04 ? 1800 : 5000;
-        if (this.pauseFrames === 0 && (now - this.lastBubbleTime > bubbleCooldown) && Math.random() < 0.15) {
+        const actualSpeed = Math.hypot(this.vx, this.vy);
+        const bubbleCooldown = actualSpeed > 1.0 ? 1800 : 5000;
+        if (this.pauseFrames === 0 && (now - this.lastBubbleTime > bubbleCooldown) && Math.random() < 0.15 * dtScale) {
           spawnBubble(this.x + (this.facingRight ? this.model.width * 0.15 : this.model.width * 0.85), this.y + 4);
           this.lastBubbleTime = now;
         }
@@ -2909,9 +3139,13 @@
         const waterHeight = rect.height * 0.94;
         const minY = (this.model.type === 'shrimp') ? 12 : 16;
         const maxY = (this.model.type === 'shrimp' && !hasFood) ? 75 : (waterHeight - this.model.height - 8);
+        const minX = 10;
+        const maxX = Math.max(minX, rect.width - this.model.width - 10);
 
-        this.x = Math.max(10, Math.min(rect.width - this.model.width - 10, this.x));
-        this.y = Math.max(minY, Math.min(maxY, this.y));
+        if (this.x < minX) { this.x = minX; if (this.vx < 0) this.vx = 0; }
+        else if (this.x > maxX) { this.x = maxX; if (this.vx > 0) this.vx = 0; }
+        if (this.y < minY) { this.y = minY; if (this.vy < 0) this.vy = 0; }
+        else if (this.y > maxY) { this.y = maxY; if (this.vy > 0) this.vy = 0; }
 
         const isChineseGold = (this.model.type === 'chinese_goldfish');
         const isClown = (this.model.type === 'clownfish');
@@ -2932,7 +3166,34 @@
           }
         }
 
-        const flip = this.facingRight ? "scaleX(-1)" : "scaleX(1)";
+        // Smooth 3D yaw turn + tail-only wave motion matching .ino gfx_sprite()
+        const targetYaw = this.facingRight ? 0 : Math.PI;
+        let dYaw = targetYaw - this.yaw;
+        while (dYaw > Math.PI) dYaw -= Math.PI * 2;
+        while (dYaw < -Math.PI) dYaw += Math.PI * 2;
+        const yawStep = (isFleeing ? 0.22 : (hasFood ? 0.15 : 0.10)) * dtScale;
+        if (Math.abs(dYaw) <= yawStep) this.yaw = targetYaw;
+        else this.yaw += Math.sign(dYaw) * yawStep;
+
+        const cosYaw = Math.cos(this.yaw);
+        const absCos = Math.abs(cosYaw);
+        const yawSquash = 0.24 + 0.76 * absCos;
+        const dirSign = (cosYaw >= 0) ? -1 : 1;
+        const flip = `scaleX(${(dirSign * yawSquash).toFixed(3)})`;
+
+        const isShrimp = (this.model.type === 'shrimp');
+        const baseBeat = isNight ? 0.05 : (this.pauseFrames > 0 ? 0.07 : 0.12);
+        const speedBeat = Math.min(0.18, actualSpeed * 0.06);
+        const beatRate = (baseBeat + speedBeat) * dtScale;
+        this.beat = (this.beat + beatRate) % (Math.PI * 2);
+        const swingAmp = isNight ? 1.8 : (isShrimp ? 1.4 : (isFleeing ? 7.5 : (hasFood ? 5.8 : 4.5)));
+        const turnBend = (1.0 - absCos) * 7.5;
+        const tailSkew = Math.sin(this.beat) * swingAmp + turnBend;
+        const tailSquashX = 1.0 - 0.07 * (1.0 - Math.cos(this.beat * 2)) * 0.5 - 0.08 * (1.0 - absCos);
+        if (this.rearEl) {
+          this.rearEl.style.transform = `skewY(${tailSkew.toFixed(2)}deg) scaleX(${tailSquashX.toFixed(3)})`;
+        }
+
         let finalRotation = this.facingRight ? -this.tilt : this.tilt;
 
         if (this.model.type === 'shrimp') {
@@ -3265,8 +3526,10 @@
     function dropFood(x, y) {
       fishList.forEach(fish => {
         fish.postFeedCooldown = 0; // Wake up immediately
-        fish.pauseFrames = 0;
-        fish.speed = fish.model.speedMax * 3.0; // Fast sprint to food
+        if (fish.model.type !== 'shrimp') {
+          fish.pauseFrames = 0;
+          fish.feedReactionDelay = Math.random() * 12;
+        }
       });
       const pellet = document.createElement('div');
       pellet.className = 'food-pellet';
@@ -3306,15 +3569,16 @@
       updateTelemetry();
     }
 
-    function eatFoodNear(fx, fy, hitRadius = 24) {
+    function eatFoodNear(fx, fy, fishHeight = 30, hitRadius = 24) {
       for (let i = foodList.length - 1; i >= 0; i--) {
         let f = foodList[i];
-        if (Math.hypot(f.x - fx, f.y - fy) < hitRadius) {
+        const clampedY = Math.max(fy, Math.min(fy + fishHeight * 0.65, f.y));
+        if (Math.hypot(f.x - fx, f.y - clampedY) < hitRadius) {
           f.el.remove();
           foodList.splice(i, 1);
 
           fishList.forEach(fish => {
-            if (Math.hypot(fish.x - fx, fish.y - fy) < 80) {
+            if (Math.hypot((fish.x + fish.model.width / 2) - fx, fish.y - fy) < 80) {
               fish.disperseImmediately();
             }
           });
@@ -3699,11 +3963,12 @@
     }
 
     // ─── SPECIES POPULATION CONTROLLER ───
-    const DEFAULT_POPULATION = { 0: 2, 1: 2, 2: 3, 3: 2, 4: 2, 5: 3, 6: 2, 7: 3, 8: 1, 9: 2 };
+    const DEFAULT_POPULATION = { 0: 2, 1: 2, 2: 3, 3: 2, 4: 2, 5: 3, 6: 2, 7: 3, 8: 1, 9: 2, 10: 1 };
     let populationCounts = JSON.parse(localStorage.getItem('aqua_population') || 'null') || DEFAULT_POPULATION;
 
     if (populationCounts[8] === undefined) populationCounts[8] = 1;
     if (populationCounts[9] === undefined) populationCounts[9] = 2;
+    if (populationCounts[10] === undefined) populationCounts[10] = 1;
 
     function savePopulationSettings() {
       localStorage.setItem('aqua_population', JSON.stringify(populationCounts));
@@ -3742,7 +4007,8 @@
         "Chinese Yuanbao Goldfish",
         "Tiger Barb (Tiger Fish)",
         "Super Red Dragon Arowana",
-        "Otocinclus Algae Eater"
+        "Otocinclus Algae Eater",
+        "Queen Angelfish"
       ];
 
       FISH_MODELS.forEach((model, idx) => {
@@ -3845,34 +4111,37 @@
       updateTelemetry();
     }
 
-    function render() {
-      fishList.forEach(f => f.update());
+    let lastRenderTime = performance.now();
+    function render(now) {
+      if (!now) now = performance.now();
+      const dtSec = Math.min(0.05, Math.max(0.001, (now - lastRenderTime) / 1000));
+      lastRenderTime = now;
+      const dtScale = dtSec * 60;
+
+      fishList.forEach(f => f.update(dtScale));
 
       for (let i = foodList.length - 1; i >= 0; i--) {
         let f = foodList[i];
 
         if (f.y > 14) {
-          f.driftPhase += f.driftSpeed;
-          f.x += Math.sin(f.driftPhase) * 0.35;
+          f.driftPhase += f.driftSpeed * dtScale;
+          f.x += Math.sin(f.driftPhase) * 0.35 * dtScale;
           f.el.style.left = f.x + 'px';
         }
 
-        f.y -= f.fallSpeed;
+        f.y -= f.fallSpeed * dtScale;
         f.el.style.bottom = f.y + 'px';
 
         if (f.y <= 14) {
           f.y = 14;
           fishList.forEach(fish => {
-            if (fish.model.isBottomDweller && Math.hypot(fish.x - f.x, fish.y - f.y) < 130) {
-              fish.targetX = f.x - (fish.model.width / 2);
-              fish.targetY = 14;
-              fish.speed = fish.model.speedMax * 1.8;
+            if (fish.model.isBottomDweller && Math.hypot((fish.x + fish.model.width / 2) - f.x, fish.y - f.y) < 130) {
               fish.pauseFrames = 0;
             }
           });
 
-          f.onFloorTime++;
-          if (f.onFloorTime === 60) {
+          f.onFloorTime += dtScale;
+          if (f.onFloorTime >= 60 && !f.el.classList.contains('decaying')) {
             f.el.classList.add('decaying');
           }
         }
@@ -3881,7 +4150,7 @@
       for (let i = poopList.length - 1; i >= 0; i--) {
         let p = poopList[i];
         if (p.y > 14) {
-          p.y -= p.fallSpeed;
+          p.y -= p.fallSpeed * dtScale;
           p.el.style.bottom = p.y + 'px';
         } else {
           p.y = 14;
@@ -3900,9 +4169,9 @@
 
       for (let i = microBubbleList.length - 1; i >= 0; i--) {
         let b = microBubbleList[i];
-        b.y += b.vy;
-        b.wobble += 0.12;
-        b.x += Math.sin(b.wobble) * 0.45;
+        b.y += b.vy * dtScale;
+        b.wobble += 0.12 * dtScale;
+        b.x += Math.sin(b.wobble) * 0.45 * dtScale;
 
         b.el.style.bottom = b.y + 'px';
         b.el.style.left = b.x + 'px';
